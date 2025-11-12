@@ -1,0 +1,340 @@
+\documentclass[english, Lau, oneside]{sapthesis}%remove "english" for a thesis written in Italian
+%Bachelor's (laurea triennale) thesis : Lau 
+%Master's (laurea specialistica) thesis: LaM 
+%PhD's thesis: PhD 
+%\usepackage[italian]{babel} %use this package for a thesis written in Italian
+\usepackage[utf8]{inputenx}
+\usepackage{indentfirst}
+\usepackage{microtype}
+\usepackage{colortbl}
+\usepackage[table]{xcolor}
+\definecolor{lightgray}{gray}{0.9} % 0.9 is very light, 0.1 is very dark
+\usepackage{booktabs} % For professional lines
+%\usepackage{chemformula}
+%\usepackage{setspace}
+%\usepackage{yfonts,color}
+%\usepackage{siunitx}
+%\usepackage{comment}
+%\usepackage{multirow}
+%\usepackage{varioref}
+%\usepackage[bottom]{footmisc}
+%\usepackage{wrapfig}
+%\usepackage{float}
+%\usepackage{type1cm}
+\usepackage{lettrine}
+\linespread{0.9}
+%\usepackage{chngcntr}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage[nottoc, notlof, notlot]{tocbibind}
+%\onehalfspacing
+%\counterwithout{footnote}{chapter}
+\usepackage{hyperref}
+\hypersetup{
+			hyperfootnotes=true,			
+			bookmarks=true,			
+			colorlinks=true,
+			linkcolor=red,
+                        linktoc=page,
+			anchorcolor=black,
+			citecolor=red,
+			urlcolor=blue,
+			pdftitle={Evaluation of Statistical Methods for Generative Password Guessing Models},
+			pdfauthor={FirstName LastName},
+			pdfkeywords={thesis, sapienza, roma, university}
+ }
+
+\title{Evaluation of Statistical Methods for Generative Password Guessing Models}
+\author{Roberto Di Rosa}
+\IDnumber{2043388}
+\course[]{Informatica}
+\courseorganizer{Facolt\`a di Ingegneria dell'informazione, informatica e statistica}
+\submitdate{2025/2026}
+\copyyear{2025}
+\advisor{Prof. De Gaspari}
+\coadvisor{}
+\authoremail{dirosa.2043388@studenti.uniroma1.it}
+%\examdate{xx December 2025}
+%\examiner{Prof. ...} \examiner{Prof. ...} \examiner{Prof. ...}  \examiner{Prof. ...} % \examiner{Prof. ...} \examiner{Prof. ...}  \examiner{Prof. ...} 
+
+%we refer to http://ctan.mirrorcatalogs.com/macros/latex/contrib/sapthesis/sapthesis-doc.pdf for an exhaustive description of the sapthesis documentclass.
+
+
+\begin{document}
+
+\frontmatter
+\maketitle
+
+\begin{abstract}
+"Don’t be overwise; fling yourself straight into life, without deliberation; don’t be afraid - the flood will bear you to the bank and set you safe on your feet again." Fyodor Dostoevsky
+\end{abstract}
+
+\tableofcontents
+
+\mainmatter
+\chapter{Introduction}
+\lettrine[lines=2, findent=3pt, nindent=0pt]{I}{}n the field of probabilistic  password guessing models...
+
+\bigskip
+In \hyperref[chap:1]{Chapter~\ref*{chap:1}} we  briefly present...
+
+\bigskip
+In \hyperref[chap:2]{Chapter~\ref*{chap:2}} we summarize...
+\bigskip
+In \hyperref[chap:3]{Chapter~\ref*{chap:3}} we  briefly present...
+
+\bigskip
+In \hyperref[chap:4]{Chapter~\ref*{chap:4}} we summarize...
+\bigskip
+In \hyperref[chap:5]{Chapter~\ref*{chap:5}} we  briefly present...
+
+\bigskip
+In \hyperref[chap:6]{Chapter~\ref*{chap:6}} we summarize...
+
+\chapter{Background and Related Work}
+\label{chap:1} 
+\section{Monte Carlo Estimation}
+Given an analytically complex problem to solve, using the Monte Carlo estimation will give us a close enough value to the real solution even though it is much more simple analytically speaking.
+If we take a sample of n items from the main problem, we then perform a sum over the values then divide at the end with $\#samples$.
+ This will give us an approximation of the expected value of our original problem.
+  Now we will see an example of what we spoke about before, Let us say that we do not know the probability of a coin toss, we can use Monte Carlo to estimate this probability:
+      \begin{gather*}
+  \text{Given a Bernoulli random variable } X \in \{0,1\} \\
+  \hat{p}= \frac{1}{n}\sum_{i=1}^{n}X_i
+\end{gather*}
+     As we can see in the formula above, and according to the law of large numbers \footnote{The law of large numbers states that an observed sample average from a sample will be closer to the true population average as the sample grows larger. \cite{ref:loeve}}
+     $\displaystyle\Large \lim_{n\rightarrow\infty} \frac{1}{n} \sum_{i=1}^{n}X_i = 0.5$
+\section{Markov Chains}
+Markov chains give us a framework through which we can model sequential events it works like this:
+we have a set of states for each state we have associated a Probability distribution of going to another, that can be easily represented with a matrix.
+To formalize this we can look at the below representation
+ \begin{gather*}
+  \text{Let } S = \{S_1, S_2, \dots, S_n\} \text{ be the state space.} \\
+  \text{Let } P \text{ be the } n \times n \text{ transition matrix, where} \\
+  P_{ij} = P(X_{t+1} = S_j \mid X_t = S_i)
+\end{gather*}
+Many natural language processing models are based on Markov Chains, for example in password guessing each character is treated as a state and the model is responsible for the creation of the transition matrix.
+\section{Probabilistic Password Models}
+The Probabilistic Password Models as discussed above may use Markov Chain, model the frequency of a password. 
+They are used in research for the evaluation of  a password's strength, 
+\section{Previous Works}
+
+\label{sec:background}
+
+
+\chapter{Methodology}
+\label{chap:2}
+\section{Optimizing FLA sampling process}
+\label{sec:Opt}
+In this section, we start by analyzing the problems we encountered with MAYA and discussing the solutions we found to the said problems, their strengths, and weaknesses.
+
+The problem we encountered was the need to sample the top-k elements from the distribution within FLA.
+Solution 1: Implement the item in Cython to improve performance and reduce memory usage.
+Solution 2: Write all of the heap in Cython and do not store any strings.
+\subsection{Pure Python}
+\label{PurePython}
+The first problem we tackled was the original implementation of FLA's sampling algorithm, which occupied a significant memory usage due to the usage of pure Python structures such as lists, tuples, strings, and floats.
+The main problem came from the fact that each item was saved as a tuple of str, float, which was appended inside a list, and that list was manipulated with the \href{https://docs.python.org/3/library/heapq.html}{heapq} module.
+Figure \ref{fig:1} illustrates the significant memory consumption caused by the original technique.
+
+\subsection{Heap-item}
+\label{heapitem}
+The first proposed solution was to build a \href{https://github.com/BobTheBot988/heap-item}{heap-item} custom module written in Cython for maximizing performance and compatibility with Python.
+The main problem with this approach is the fact that like in pure python, each heap item is an object that must be tracked by python's \href{https://docs.python.org/3/library/gc.html}{garbage collector}, nevertheless this approach helped us reduce memory consumption by $\sim59.79\%$ instead of the pure python approach as seen in Figure \ref{fig:1}, alas further optimization was necessary, so we opted for a custom heap called \href{https://github.com/BobTheBot988/heapcy/tree/main}{heapcy}.
+
+\subsection{Custom-heap}
+\label{customheap}
+Rather than simply implementing a heap in Cython, we adopted a different approach by storing only the string's position in a file as a reference. This method significantly reduced memory usage, as shown in Figure \ref{fig:1}, and required only a single heap object instead of multiple instances as in previous implementations \ref{PurePython} and \ref{heapitem}.
+This approach has given us an improvement of $\sim87.47\%$ over \ref{PurePython} and a $\sim68.85\%$ over \ref{heapitem}
+While this solution offers superior performance, it is more complex to use compared to the previous solutions, so the choice should depend on the specific requirements of your situation.
+
+
+\chapter{Experimental Setup}
+\label{chap:3}
+\section{Dataset}
+For this paper we chose the \href{https://drive.google.com/file/d/1XEsAf99H3DmH4ichbH-4yXkb0mSwoADY/view?usp=sharing}{RockYou} dataset the same as in MAYA \cite{ref:maya}, for time reasons we couldn't test with other datasets.
+\section{Model and Training}
+As discussed there was no time to implement the required features to test  with other models.
+Model wise we used the FLA found in MAYA\cite{ref:maya},and optimized as said in \ref{sec:Opt}, furthermore the passwords were generated with a maximum length of 12 characters, the model was pre-trained and the checkpoint we used was:9538b688ad173429d96b4304e1b1daa9
+
+\paragraph{To evaluate these models we need to see how accurate their guessing is,the following section will show us how to do this in multiple ways.}
+\section{Evaluation Metrics} 
+\subsection{Guess Number and Guessing Percentage}
+\paragraph{Define:}$\Gamma := \{p \mid \text{Password(p)} \}$ our password space.
+\\ $\mathcal{T} := \{p\mid \text{Password(p)}\ \wedge\ p \in \text{TestDataset} \}$
+The test Dataset.\\
+$\Theta := \{pwd,prob\mid pwd,prob \in \text{getTheta(model,sampleSize)}\}$ our Monte Carlo sample.
+The standard way to get the guessing percentage of a model is the empirical way:
+\[ G_{\text{emp}}(k) = \frac{|\mathcal{G}_k \cap \mathcal{T}|}{|\mathcal{T}|}. \]
+This will give us the real percentage as seen in \ref{tab:2} last row. and will tell us how good the model is in reality
+\begin{gather*}
+G(x) = \frac{1}{|T|} \sum 1_{[\hat{S}_p(\alpha) \le x]}
+\\ G(x) = \frac{\big|\{\alpha \in \mathcal{T} \mid \widehat{S}_p(\alpha) \le x\}\big|}{|\mathcal{T}|}    
+\end{gather*}
+\section{Implementation Details}
+\subsection{UML}
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=1\linewidth]{img/UML.png}
+    \caption{Analysis}
+    \label{fig:uml}
+\end{figure}
+\chapter{Results and Analysis}
+\label{chap:4}
+\section{}
+     \begin{figure}
+     \centering
+     \includegraphics[width=0.8\linewidth]{img/benchmark-1000000.png}
+     \caption{Memory Usage, of each implementation with $10^6$ items}
+     \label{fig:1}
+ \end{figure}
+\section{}
+\begin{figure}[htbp]
+\begin{subfigure}[b]{0.32\textwidth}
+     \centering
+     \includegraphics[width=\textwidth]{img/guess_pcg_10.png}
+     \caption{Guess \% with a $|\theta| = 10^1$}
+     \label{fig:2a}
+ \end{subfigure}
+ \hfill
+\begin{subfigure}[b]{0.32\textwidth}
+     \centering
+     \includegraphics[width=\textwidth]{img/guess_pcg_100.png}
+     \caption{Guess \% with a $|\theta| = 10^2$}
+     \label{fig:2b}
+ \end{subfigure}
+\begin{subfigure}[b]{0.32\textwidth}
+     \centering
+     \includegraphics[width=\textwidth]{img/guess_pcg_1000.png}
+     \caption{Guess \% with a $|\theta| = 10^3$}
+     \label{fig:2c}
+ \end{subfigure}
+ 
+ \vspace{5mm} % Adds vertical space between rows
+  \begin{subfigure}[b]{0.32\textwidth}
+     \centering
+     \includegraphics[width=\textwidth]{img/guess_pcg_10000.png}
+     \caption{Guess \% with a $|\theta| = 10^4$}
+     \label{fig:2d}
+ \end{subfigure}
+ \hfill
+\begin{subfigure}[b]{0.32\textwidth}
+     \centering
+     \includegraphics[width=\textwidth]{img/guess_pcg_100000.png}
+     \caption{Guess \% with a $|\theta| = 10^5$}
+     \label{fig:2e}
+ \end{subfigure}
+ \hfill
+ \begin{subfigure}[b]{0.32\textwidth}
+     \centering
+     \includegraphics[width=\textwidth]{img/guess_pcg_100000.png}
+     \caption{Guess \% with a $|\theta| = 10^6$}
+     \label{fig:2f}
+ \end{subfigure}
+\end{figure}
+\begin{figure}
+    \centering
+    \includegraphics[width=0.85\linewidth]{img/guess_pcg_combined.png}
+    \caption{Caption}
+    \label{fig:3}
+\end{figure}
+\begin{table}[htbp]
+    \renewcommand{\thetable}{\arabic{table}} % Removes the chapter prefix (e.g., "5.")
+    \setcounter{table}{0}                   % Resets the counter to 0
+    \centering
+    \begin{tabular}{l|c|c|c}
+         \toprule
+         \#Item & Pure Python &  Heap Item & Heapcy \\
+         \midrule
+         \rowcolor{lightgray}
+         $10^6$ &  127.72 & 51.36 & 16.00\\
+         \bottomrule
+    \end{tabular}
+    \caption{Size occupied in MB}
+    \label{tab:1}
+\end{table}
+\begin{table}[htbp]
+\renewcommand{\thetable}{\arabic{table}} % Removes the chapter prefix (e.g., "5.")
+\setcounter{table}{1}                   % Resets the counter to 1
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{l|r|r|r|r|r|r|r}
+\toprule
+Guess \# & Rate $10^1$ & Rate $10^2$ & Rate $10^3$ & Rate $10^4$ & Rate $10^5$ & Rate $10^6$ & MAYA \% \\
+\midrule
+% --- FIRST COLUMN IS NOW IN SCIENTIFIC NOTATION ---
+\rowcolor{lightgray}
+$1.0 \cdot 10^6$ & $9.01\%$ & $10.22\%$ & $11.03\%$ & $11.35\%$ & $11.37\%$ & $11.40\%$ & $11.40\%$ \\
+$2.5 \cdot 10^6$ & $20.19\%$ & $15.54\%$ & $17.91\%$ & $17.95\%$ & $17.97\%$ & $18.02\%$ & $18.04\%$ \\
+\rowcolor{lightgray}
+$5.0 \cdot 10^6$ & $20.19\%$ &$20.19\%$ & $23.60\%$ & $23.49\%$ & $23.57\%$ & $23.61\%$ & $23.66\%$ \\
+$7.5 \cdot 10^6$ & $29.43\%$ &$24.57\%$ & $27.17\%$ & $27.02\%$ & $26.94\%$ & $26.90\%$ & $26.94\%$ \\
+\rowcolor{lightgray}
+$1.0 \cdot 10^7$ & $29.43\%$ &$26.15.\%$ & $29.15\%$ & $28.97\%$ & $29.25\%$ & $29.16\%$ & $29.20\%$ \\
+
+$2.5 \cdot 10^7$ & $36.95\%$ &$35.63\%$ & $36.41\%$ & $35.91\%$ & $36.42\%$ & $36.45\%$ & $36.48\%$ \\
+\rowcolor{lightgray}
+$5.0 \cdot 10^7$ & $36.95\%$ &$43.09\%$ & $42.88\%$ & $42.23\%$ & $42.59\%$ & $42.47\%$ & $42.49\%$ \\
+$7.5 \cdot 10^7$ &$40.31\%$ & $49.05\%$ & $46.09\%$ & $45.50\%$ & $45.84\%$ & $45.80\%$ & $45.82\%$ \\
+\rowcolor{lightgray}
+$1.0 \cdot10^8$ & $40.31\%$ &$50.26\%$ & $48.43\%$ & $47.95\%$ & $48.11\%$ & $48.02\%$ & $48.04\%$ \\
+$2.5 \cdot 10^8$ & $59.84\%$ &$54.45\%$ & $54.74\%$ & $54.92\%$ & $54.85\%$ & $54.83\%$ & $54.85\%$ \\
+\rowcolor{lightgray}
+$5.0 \cdot 10^8$ & $59.84\%$ &$61.87\%$ & $60.45\%$ & $60.65\%$ & $60.35\%$ & $60.42\%$ & $60.47\%$ \\
+ \bottomrule
+\end{tabular}
+\caption{Comparison of crack rates over five runs with different $\theta$ size.}
+\label{tab:2}
+
+\end{table}
+\chapter{Conclusion}
+\label{chap:5}
+\section{}
+
+
+The \textit{Monte Carlo} method seems to work very well for guessing estimation of this specific model.
+
+\backmatter
+\phantomsection
+\begin{thebibliography}{99}
+
+
+\bibitem{ref:loeve}
+Loève, M. (1977). \textit{Probability Theory I} (4th ed.). Springer, New York.
+Available at: \url{https://archive.org/details/probabilitytheor0000loev_h6n0/mode/2up}
+
+\bibitem{ref:dellamico}
+Dell’Amico, M., and Filippone, M. (2015). 
+\textit{Monte Carlo Strength Evaluation: Fast and Reliable Password Checking.}
+Proceedings of the 22nd ACM Conference on Computer and Communications Security (CCS’15), ACM Press.
+Available at: \url{https://dl.acm.org/doi/pdf/10.1145/2810103.2813631}
+
+\bibitem{ref:ProbPwdMod}
+Jerry Ma, Weining Yang, Min Luo, Ninghui Li (2014). 
+\textit{A Study of Probabilistic Password Models}
+2014 IEEE Symposium on Security and Privacy.
+Available at: \url{https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=6956595&tag=1}
+\bibitem{ref:python}
+Python Software Foundation. 
+\textit{Python Documentation}
+Available at: \url{https://docs.python.org/3/index.html}
+\bibitem{ref:cython}
+Stefan Behnel, Robert Bradshaw, Dag Sverre Seljebotn, Greg Ewing, William Stein, Gabriel Gellner, et al.. (2025).
+\textit{Cython Documentation}
+Available at: \url{https://cython.readthedocs.io/}
+\bibitem{ref:stanek}
+Stanek, M. (2024). 
+\textit{Revisiting Monte Carlo Strength Evaluation.} 
+arXiv preprint \texttt{arXiv:2408.00124v1}. 
+Available at: \url{https://arxiv.org/abs/2408.00124v1}
+
+\bibitem{ref:maya}
+Corrias, W., et al. (2025). 
+\textit{MAYA: A Unified Benchmarking Framework for Generative Password-Guessing Models.}
+arXiv preprint \texttt{arXiv:2504.16651v2}. 
+Available at: \url{https://arxiv.org/abs/2504.16651v2}
+
+
+\end{thebibliography}
+
+\end{document}
